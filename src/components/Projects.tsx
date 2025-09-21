@@ -1,62 +1,80 @@
-import { Github, ExternalLink, Code } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Github, ExternalLink, Code } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 const Projects = () => {
   const projects = [
     {
-      title: 'Structify AI',
-      description: 'Document classification system built using transformers to organize academic papers. Features intelligent tagging, semantic search, and automated categorization for research workflows.',
-      stack: ['Python', 'Hugging Face', 'PyTorch', 'FastAPI', 'Redis'],
-      github: '#',
-      demo: '#',
-      status: 'production',
-      category: 'NLP'
+      title: "Structify AI",
+      description:
+        "Document classification system built using transformers to organize academic papers. Features intelligent tagging, semantic search, and automated categorization for research workflows.",
+      stack: ["Python", "Hugging Face", "PyTorch", "FastAPI", "Redis"],
+      github: "#",
+      demo: "#",
+      status: "production",
+      category: "NLP",
     },
     {
-      title: 'EduVision',
-      description: 'AI-powered educational platform that enhances learning through visual explanations and adaptive feedback. Uses computer vision to analyze student engagement.',
-      stack: ['TensorFlow', 'React', 'Node.js', 'OpenCV', 'MongoDB'],
-      github: '#',
-      demo: '#',
-      status: 'development',
-      category: 'Computer Vision'
+      title: "EduVision",
+      description:
+        "AI-powered educational platform that enhances learning through visual explanations and adaptive feedback. Uses computer vision to analyze freelancer engagement.",
+      stack: ["TensorFlow", "React", "Node.js", "OpenCV", "MongoDB"],
+      github: "#",
+      demo: "#",
+      status: "development",
+      category: "Computer Vision",
     },
     {
-      title: 'AI Chatbot Engine',
-      description: 'Conversational assistant powered by large language models with custom knowledge base integration. Features context-aware responses and multi-turn conversations.',
-      stack: ['LangChain', 'FastAPI', 'OpenAI API', 'Vector DB', 'Docker'],
-      github: '#',
-      demo: '#',
-      status: 'production',
-      category: 'LLM'
+      title: "AI Chatbot Engine",
+      description:
+        "Conversational assistant powered by large language models with custom knowledge base integration. Features context-aware responses and multi-turn conversations.",
+      stack: ["LangChain", "FastAPI", "OpenAI API", "Vector DB", "Docker"],
+      github: "#",
+      demo: "#",
+      status: "production",
+      category: "LLM",
     },
     {
-      title: 'ML Pipeline Orchestrator',
-      description: 'End-to-end MLOps pipeline for automated model training, validation, and deployment. Includes experiment tracking and model versioning.',
-      stack: ['MLflow', 'Apache Airflow', 'Kubernetes', 'AWS', 'Python'],
-      github: '#',
-      demo: '#',
-      status: 'production',
-      category: 'MLOps'
-    }
+      title: "ML Pipeline Orchestrator",
+      description:
+        "End-to-end MLOps pipeline for automated model training, validation, and deployment. Includes experiment tracking and model versioning.",
+      stack: ["MLflow", "Apache Airflow", "Kubernetes", "AWS", "Python"],
+      github: "#",
+      demo: "#",
+      status: "production",
+      category: "MLOps",
+    },
   ];
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'production': return 'text-primary border-primary';
-      case 'development': return 'text-secondary border-secondary';
-      default: return 'text-muted-foreground border-muted';
+      case "production":
+        return "text-primary border-primary";
+      case "development":
+        return "text-secondary border-secondary";
+      default:
+        return "text-muted-foreground border-muted";
     }
   };
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'NLP': return 'bg-primary/10 text-primary';
-      case 'Computer Vision': return 'bg-secondary/10 text-secondary';
-      case 'LLM': return 'bg-primary/10 text-primary';
-      case 'MLOps': return 'bg-accent/10 text-accent-foreground';
-      default: return 'bg-muted/10 text-muted-foreground';
+      case "NLP":
+        return "bg-primary/10 text-primary";
+      case "Computer Vision":
+        return "bg-secondary/10 text-secondary";
+      case "LLM":
+        return "bg-primary/10 text-primary";
+      case "MLOps":
+        return "bg-accent/10 text-accent-foreground";
+      default:
+        return "bg-muted/10 text-muted-foreground";
     }
   };
 
@@ -77,8 +95,8 @@ const Projects = () => {
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 gap-8 fade-in">
           {projects.map((project, index) => (
-            <Card 
-              key={project.title} 
+            <Card
+              key={project.title}
               className="bg-card/50 border-border hover:border-primary/50 transition-all duration-300 hover-glow-green group"
             >
               <CardHeader>
@@ -86,7 +104,11 @@ const Projects = () => {
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <Code className="w-5 h-5 text-primary" />
-                      <span className={`px-2 py-1 rounded-full text-xs font-mono ${getCategoryColor(project.category)}`}>
+                      <span
+                        className={`px-2 py-1 rounded-full text-xs font-mono ${getCategoryColor(
+                          project.category
+                        )}`}
+                      >
                         {project.category}
                       </span>
                     </div>
@@ -94,7 +116,11 @@ const Projects = () => {
                       {project.title}
                     </CardTitle>
                   </div>
-                  <div className={`px-2 py-1 rounded-full border text-xs font-mono ${getStatusColor(project.status)}`}>
+                  <div
+                    className={`px-2 py-1 rounded-full border text-xs font-mono ${getStatusColor(
+                      project.status
+                    )}`}
+                  >
                     {project.status}
                   </div>
                 </div>
@@ -132,7 +158,11 @@ const Projects = () => {
                     className="border-primary/20 hover:border-primary hover:bg-primary/10 text-primary hover-glow-green font-mono"
                     asChild
                   >
-                    <a href={project.github} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <Github className="w-4 h-4 mr-2" />
                       Code
                     </a>
@@ -143,7 +173,11 @@ const Projects = () => {
                     className="border-secondary/20 hover:border-secondary hover:bg-secondary/10 text-secondary hover-glow-pink font-mono"
                     asChild
                   >
-                    <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <ExternalLink className="w-4 h-4 mr-2" />
                       Demo
                     </a>
@@ -162,7 +196,11 @@ const Projects = () => {
             className="border-primary hover:bg-primary hover:text-primary-foreground hover-glow-green font-mono"
             asChild
           >
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Github className="w-5 h-5 mr-2" />
               View All Projects on GitHub
             </a>

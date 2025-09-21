@@ -1,48 +1,51 @@
-import { Trophy, Calendar, Award } from 'lucide-react';
+import { Trophy, Calendar, Award } from "lucide-react";
 
 const Achievements = () => {
   const achievements = [
     {
-      year: '2025',
-      event: 'Prototype \'Satya Setu\' selected for SIH 2025',
-      description: 'Led a team to develop an AI-powered government service platform that was selected among top 100 teams nationwide.',
-      type: 'competition',
-      status: 'recent'
+      year: "2025",
+      event: "Prototype 'Satya Setu' selected for SIH 2025",
+      description:
+        "Led a team to develop an AI-powered government service platform that was selected among top 100 teams nationwide.",
+      type: "competition",
+      status: "recent",
     },
     {
-      year: '2024',
-      event: 'Built Structify AI at IIT Bombay Techfest',
-      description: 'Developed an innovative document classification system during the prestigious Techfest hackathon.',
-      type: 'hackathon',
-      status: 'completed'
+      year: "2024",
+      event: "Built Structify AI at IIT Bombay Techfest",
+      description:
+        "Developed an innovative document classification system during the prestigious Techfest hackathon.",
+      type: "hackathon",
+      status: "completed",
     },
     {
-      year: '2023',
-      event: 'Top ranker in Kaggle NLP competition',
-      description: 'Achieved top 5% ranking in a global natural language processing competition with novel ensemble methods.',
-      type: 'competition',
-      status: 'completed'
+      year: "2023",
+      event: "Top ranker in Kaggle NLP competition",
+      description:
+        "Achieved top 5% ranking in a global natural language processing competition with novel ensemble methods.",
+      type: "competition",
+      status: "completed",
     },
-    {
-      year: '2023',
-      event: 'Published Research Paper on AI Ethics',
-      description: 'Co-authored research on bias detection in machine learning models, published in international conference.',
-      type: 'research',
-      status: 'completed'
-    }
+    // Removed research paper achievement as requested
   ];
 
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case 'competition': return <Trophy className="w-5 h-5" />;
-      case 'hackathon': return <Award className="w-5 h-5" />;
-      case 'research': return <Calendar className="w-5 h-5" />;
-      default: return <Award className="w-5 h-5" />;
+      case "competition":
+        return <Trophy className="w-5 h-5" />;
+      case "hackathon":
+        return <Award className="w-5 h-5" />;
+      case "research":
+        return <Calendar className="w-5 h-5" />;
+      default:
+        return <Award className="w-5 h-5" />;
     }
   };
 
   const getStatusColor = (status: string) => {
-    return status === 'recent' ? 'border-secondary text-secondary' : 'border-primary text-primary';
+    return status === "recent"
+      ? "border-secondary text-secondary"
+      : "border-primary text-primary";
   };
 
   return (
@@ -66,21 +69,37 @@ const Achievements = () => {
 
           <div className="space-y-12">
             {achievements.map((achievement, index) => (
-              <div key={achievement.event} className={`relative flex items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+              <div
+                key={achievement.event}
+                className={`relative flex items-center ${
+                  index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+                }`}
+              >
                 {/* Timeline dot */}
-                <div className={`absolute left-4 md:left-1/2 w-4 h-4 rounded-full transform -translate-x-2 md:-translate-x-2 ${getStatusColor(achievement.status)} border-2 bg-background z-10`}>
-                </div>
+                <div
+                  className={`absolute left-4 md:left-1/2 w-4 h-4 rounded-full transform -translate-x-2 md:-translate-x-2 ${getStatusColor(
+                    achievement.status
+                  )} border-2 bg-background z-10`}
+                ></div>
 
                 {/* Content */}
-                <div className={`w-full md:w-5/12 ${index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'} ml-12 md:ml-0`}>
+                <div
+                  className={`w-full md:w-5/12 ${
+                    index % 2 === 0 ? "md:pr-8" : "md:pl-8"
+                  } ml-12 md:ml-0`}
+                >
                   <div className="bg-card/50 p-6 rounded-lg border border-border hover:border-primary/50 transition-all duration-300 hover-glow-green group">
                     {/* Year and Type */}
                     <div className="flex items-center justify-between mb-4">
-                      <div className={`flex items-center gap-2 px-3 py-1 rounded-full border ${getStatusColor(achievement.status)} text-sm font-mono`}>
+                      <div
+                        className={`flex items-center gap-2 px-3 py-1 rounded-full border ${getStatusColor(
+                          achievement.status
+                        )} text-sm font-mono`}
+                      >
                         {getTypeIcon(achievement.type)}
                         <span>{achievement.year}</span>
                       </div>
-                      {achievement.status === 'recent' && (
+                      {achievement.status === "recent" && (
                         <span className="px-2 py-1 bg-secondary/20 text-secondary text-xs rounded-full font-mono animate-pulse">
                           Latest
                         </span>
@@ -114,20 +133,36 @@ const Achievements = () => {
         <div className="mt-20 fade-in">
           <div className="grid md:grid-cols-4 gap-8 text-center">
             <div className="space-y-2">
-              <div className="text-3xl font-bold text-primary glow-green">4+</div>
-              <div className="text-muted-foreground font-mono">Major Awards</div>
+              <div className="text-3xl font-bold text-primary glow-green">
+                3+
+              </div>
+              <div className="text-muted-foreground font-mono">
+                Major Awards
+              </div>
             </div>
             <div className="space-y-2">
-              <div className="text-3xl font-bold text-secondary glow-pink">2</div>
-              <div className="text-muted-foreground font-mono">Hackathons Won</div>
+              <div className="text-3xl font-bold text-secondary glow-pink">
+                2
+              </div>
+              <div className="text-muted-foreground font-mono">
+                Hackathons Won
+              </div>
             </div>
             <div className="space-y-2">
-              <div className="text-3xl font-bold text-primary glow-green">1</div>
-              <div className="text-muted-foreground font-mono">Research Papers</div>
+              <div className="text-3xl font-bold text-primary glow-green">
+                0
+              </div>
+              <div className="text-muted-foreground font-mono">
+                Research Papers
+              </div>
             </div>
             <div className="space-y-2">
-              <div className="text-3xl font-bold text-secondary glow-pink">Top 5%</div>
-              <div className="text-muted-foreground font-mono">Kaggle Ranking</div>
+              <div className="text-3xl font-bold text-secondary glow-pink">
+                Top 5%
+              </div>
+              <div className="text-muted-foreground font-mono">
+                Kaggle Ranking
+              </div>
             </div>
           </div>
         </div>

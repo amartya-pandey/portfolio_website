@@ -1,11 +1,14 @@
-import { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import profileImage from '@/assets/profile.jpg';
+import { useState, useEffect } from "react";
+import { Github, Linkedin, Mail, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+// Using externally hosted Cloudinary image as requested
+const profileImage =
+  "https://res.cloudinary.com/dzqtx9kms/image/upload/v1758470488/WhatsApp_Image_2025-09-21_at_21.30.23_1ec02116_azmfy7.jpg";
 
 const Hero = () => {
-  const [displayText, setDisplayText] = useState('');
-  const fullText = 'AI/ML Engineer | Coder | Problem Solver';
+  const [displayText, setDisplayText] = useState("");
+  const fullText = "AI/ML Engineer | Coder | Problem Solver";
 
   useEffect(() => {
     let index = 0;
@@ -22,14 +25,37 @@ const Hero = () => {
   }, []);
 
   const socialLinks = [
-    { name: 'GitHub', icon: Github, href: 'https://github.com', color: 'hover-glow-green' },
-    { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com', color: 'hover-glow-green' },
-    { name: 'Kaggle', icon: ExternalLink, href: 'https://kaggle.com', color: 'hover-glow-pink' },
-    { name: 'Email', icon: Mail, href: 'mailto:amartya@example.com', color: 'hover-glow-pink' },
+    {
+      name: "GitHub",
+      icon: Github,
+      href: "https://github.com",
+      color: "hover-glow-green",
+    },
+    {
+      name: "LinkedIn",
+      icon: Linkedin,
+      href: "https://linkedin.com",
+      color: "hover-glow-green",
+    },
+    {
+      name: "Kaggle",
+      icon: ExternalLink,
+      href: "https://kaggle.com",
+      color: "hover-glow-pink",
+    },
+    {
+      name: "Email",
+      icon: Mail,
+      href: "mailto:amartya@example.com",
+      color: "hover-glow-pink",
+    },
   ];
 
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden code-bg">
+    <section
+      id="hero"
+      className="min-h-screen flex items-center justify-center relative overflow-hidden code-bg"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left side - Text content */}
@@ -56,9 +82,10 @@ const Hero = () => {
 
             <div className="space-y-6">
               <p className="text-lg text-muted-foreground max-w-lg">
-                I'm an AI/ML Engineer passionate about solving complex problems with data and code. 
-                I specialize in machine learning, natural language processing, and scalable AI systems, 
-                while keeping a hacker mindset for elegant solutions.
+                I'm an AI/ML Engineer passionate about solving complex problems
+                with data and code. I specialize in machine learning, natural
+                language processing, and scalable AI systems, while keeping a
+                hacker mindset for elegant solutions.
               </p>
 
               {/* Social Links */}
@@ -73,7 +100,11 @@ const Hero = () => {
                       className={`${social.color} transition-all duration-300 border-primary/20 hover:border-primary bg-card/50`}
                       asChild
                     >
-                      <a href={social.href} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <IconComponent className="w-5 h-5 mr-2" />
                         {social.name}
                       </a>
@@ -84,18 +115,26 @@ const Hero = () => {
 
               {/* CTA Buttons */}
               <div className="flex flex-wrap gap-4 pt-4">
-                <Button 
-                  size="lg" 
+                <Button
+                  size="lg"
                   className="bg-primary hover:bg-primary-glow text-primary-foreground hover-glow-green font-mono"
-                  onClick={() => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() =>
+                    document
+                      .querySelector("#projects")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
                 >
                   View My Work
                 </Button>
-                <Button 
-                  variant="outline" 
-                  size="lg" 
+                <Button
+                  variant="outline"
+                  size="lg"
                   className="border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground hover-glow-pink font-mono"
-                  onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() =>
+                    document
+                      .querySelector("#contact")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
                 >
                   Let's Connect
                 </Button>
